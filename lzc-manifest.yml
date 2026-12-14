@@ -1,0 +1,49 @@
+application:
+  subdomain: niubigeo
+  multi_instance: false
+  routes:
+    - /=http://niubigeo:8787/
+
+services:
+  niubigeo:
+    user: root
+    # upstream: ghcr.io/itgo067/niubigeo:0.3.3
+    # 这行由 lazycat-github-action 按 package.yml.version 自动改写为懒猫仓镜像地址。
+    image: registry.lazycat.cloud/u34886459/mint13/niubigeo:0.3.3
+    environment:
+      - PORT=8787
+      - RUNS_DIR=/app/runs
+{{- if .U.openrouter_api_key}}
+      - OPENROUTER_API_KEY={{.U.openrouter_api_key}}
+{{- end}}
+{{- if .U.openai_api_key}}
+      - OPENAI_API_KEY={{.U.openai_api_key}}
+{{- end}}
+{{- if .U.anthropic_api_key}}
+      - ANTHROPIC_API_KEY={{.U.anthropic_api_key}}
+{{- end}}
+{{- if .U.gemini_api_key}}
+      - GEMINI_API_KEY={{.U.gemini_api_key}}
+{{- end}}
+{{- if .U.perplexity_api_key}}
+      - PERPLEXITY_API_KEY={{.U.perplexity_api_key}}
+{{- end}}
+{{- if .U.deepseek_api_key}}
+      - DEEPSEEK_API_KEY={{.U.deepseek_api_key}}
+{{- end}}
+{{- if .U.openai_compatible_api_key}}
+      - OPENAI_COMPATIBLE_API_KEY={{.U.openai_compatible_api_key}}
+{{- end}}
+{{- if .U.openai_compatible_base_url}}
+      - OPENAI_COMPATIBLE_BASE_URL={{.U.openai_compatible_base_url}}
+{{- end}}
+    binds:
+      - /lzcapp/var/niubigeo:/app/runs
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -q -O /dev/null http://127.0.0.1:8787/health || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s

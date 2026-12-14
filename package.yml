@@ -1,0 +1,23 @@
+package: cloud.lazycat.app.niubigeo
+version: 0.3.3
+name: NiubiGEO
+description: Open-source, self-hosted AI brand visibility and competitor audit tool. Enter a domain and it discovers the brand, category, competitors and keywords, lets you confirm a set of real customer questions, then runs them against real AI model APIs (BYOK — OpenRouter, OpenAI, Anthropic, Gemini, Perplexity, DeepSeek, or any OpenAI-compatible endpoint). The result is a plain-language report where every conclusion links back to an AI answer or cited source. Keys can be configured in the web UI, plans and form state sync across browsers, and all data stays on your box. No key, no fake results — audits are blocked instead.
+author: Albert-Weasker
+license: Apache-2.0
+homepage: https://github.com/Albert-Weasker/niubigeo
+min_os_version: 1.5.0
+locales:
+  zh:
+    name: NiubiGEO 品牌可见性审计
+    description: 开源自托管的 AI 品牌可见性与竞品审计工具（GEO）。输入域名即可自动发现品牌、品类、竞品与关键词；生成一组真实客户问题并由你确认后，调用真实 AI 大模型 API（自带密钥 BYOK，支持 OpenRouter、OpenAI、Anthropic、Gemini、Perplexity、DeepSeek 及任意 OpenAI 兼容接口），分析回答并生成通俗易懂的审计报告——每条结论都可追溯到具体的 AI 回答或引用来源。支持厂商原生联网搜索、网页内配置密钥、审计计划草稿与表单状态跨浏览器同步，全部数据持久化在本地盒子。没有密钥时宁可阻止审计，也绝不生成虚假结果。
+    
+  en:
+    name: NiubiGEO
+    description: Open-source, self-hosted AI brand visibility and competitor audit tool (GEO). Evidence-linked reports from real AI model APIs — BYOK, bilingual UI, all data stays on your box.
+    
+permissions:
+  required:
+    - net.internet
+unsupported_platforms:
+  - ios
+  - android

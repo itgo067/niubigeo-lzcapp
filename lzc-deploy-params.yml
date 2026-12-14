@@ -1,0 +1,33 @@
+params:
+  - id: openrouter_api_key
+    type: secret
+    name: OpenRouter API Key
+    optional: true
+  - id: openai_api_key
+    type: secret
+    name: OpenAI API Key
+    optional: true
+  - id: anthropic_api_key
+    type: secret
+    name: Anthropic API Key
+    optional: true
+  - id: gemini_api_key
+    type: secret
+    name: Gemini API Key
+    optional: true
+  - id: perplexity_api_key
+    type: secret
+    name: Perplexity API Key
+    optional: true
+  - id: deepseek_api_key
+    type: secret
+    name: DeepSeek API Key
+    optional: true
+  - id: openai_compatible_api_key
+    type: secret
+    name: OpenAI-Compatible API Key
+    optional: true
+  - id: openai_compatible_base_url
+    type: string
+    name: OpenAI-Compatible Base URL
+    optional: true
